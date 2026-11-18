@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 id="event-title"></h1>
+    <p id="event-date"></p>
+    <p id="event-place"></p>
+    <p id="event-description"></p>
+
+    <button id="show-program">Показать программу</button>
+    <div id="program" hidden></div>
+
+    <form id="service-form" hidden>
+        <div id="checkboxes-container"></div>
+        <button type="submit">Рассчитать</button>
+    </form>
+
+    <div id="choice-error" hidden>Выберите хотя бы одну услугу.</div>
+    <div id="data-error" hidden>Ошибка данных.</div>
+
+    <div id="result" hidden></div>
+    <pre id="report-json" hidden></pre>
+
+    <script src="app.js"></script>
+</body>
+</html>
