@@ -1,54 +1,52 @@
-cat << EOF > README.md
 # Калькулятор заказов рекламной продукции (TypeScript)
 
 Консольное приложение на TypeScript для расчёта стоимости заказов с учётом количества товаров, способа доставки и доплаты за срочность. Программа включает валидацию входных данных перед расчётом.
 
-Версия Node.js (\`node --version\`):
-\`\`\`text
-$(node --version)
-\`\`\`
+Версия Node.js (`node --version`):
+```text
+v24.23.0
+```
 
 ## Команды проверки
 
-\`\`\`bash
+```bash
 npm install
 npx tsc --project tsconfig.json --noEmit
 npx tsc --project tsconfig.json
 node index.js
-\`\`\`
+```
 
 ## Входные данные (проверочные сценарии)
 
-1. \`{ title: "Набор стикеров", price: 250, quantity: 4, delivery: "pickup", urgent: false }\`
-2. \`{ title: "Футболка", price: 1200, quantity: 2, delivery: "courier", urgent: true }\`
-3. \`{ title: "Значок", price: 150, quantity: 0, delivery: "pickup", urgent: false }\`
-4. \`{ title: "Плакат", price: -100, quantity: 1, delivery: "courier", urgent: false }\`
+1. `{ title: "Набор стикеров", price: 250, quantity: 4, delivery: "pickup", urgent: false }`
+2. `{ title: "Футболка", price: 1200, quantity: 2, delivery: "courier", urgent: true }`
+3. `{ title: "Значок", price: 150, quantity: 0, delivery: "pickup", urgent: false }`
+4. `{ title: "Плакат", price: -100, quantity: 1, delivery: "courier", urgent: false }`
 
 ## Ожидаемый вывод
 
-\`\`\`text
+```text
 Набор стикеров | подытог: 1000 | доставка: 0 | срочность: 0 | итого: 1000
 Футболка | подытог: 2400 | доставка: 300 | срочность: 500 | итого: 3200
 Ошибка заказа «Значок»: количество должно быть целым числом больше 0
 Ошибка заказа «Плакат»: цена должна быть неотрицательным конечным числом
-\`\`\`
+```
 
 ## Проверка типов и валидация во время выполнения
 
-Статическая типизация TypeScript (интерфейс \`Order\` и тип \`DeliveryMethod\`) проверяет структуру объекта и корректность типов на этапе компиляции, до запуска кода. Однако на уровне типов отрицательные числа, \`NaN\` или пустые строки из пробелов остаются валидными \`number\` и \`string\`. Поэтому для защиты расчётов от некорректных значений используется функция \`validateOrder\`, которая проверяет данные уже во время выполнения программы.
+Статическая типизация TypeScript (интерфейс `Order` и тип `DeliveryMethod`) проверяет структуру объекта и корректность типов на этапе компиляции, до запуска кода. Однако на уровне типов отрицательные числа, `NaN` или пустые строки из пробелов остаются валидными `number` и `string`. Поэтому для защиты расчётов от некорректных значений используется функция `validateOrder`, которая проверяет данные уже во время выполнения программы.
 
 ### Пример ошибки компиляции TS2322
 
-При попытке передать в поле \`delivery\` значение, не предусмотренное литеральным типом \`DeliveryMethod\`:
+При попытке передать в поле `delivery` значение, не предусмотренное литеральным типом `DeliveryMethod`:
 
-\`\`\`typescript
+```typescript
 const method: DeliveryMethod = "post";
-\`\`\`
+```
 
-Компилятор TypeScript прерывает сборку (благодаря опции \`"noEmitOnError": true\` в \`tsconfig.json\`) и выводит ошибку:
-\`error TS2322: Type '"post"' is not assignable to type 'DeliveryMethod'.\`
+Компилятор TypeScript прерывает сборку (благодаря опции `"noEmitOnError": true` в `tsconfig.json`) и выводит ошибку:
+`error TS2322: Type '"post"' is not assignable to type 'DeliveryMethod'.`
 
 ## Ограничения
 
 Проект реализован без использования React, NestJS, AI, классов, чтения и записи файлов, ввода через `stdin`, асинхронности, тестовых фреймворков, дополнительных `npm scripts`, `.env`, pull request и округления.
-EOF
